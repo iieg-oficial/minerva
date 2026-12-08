@@ -14,6 +14,4 @@ class ManifestImport(SQLModel, table=True):
     checksum: str | None = Field(default=None, max_length=64)
     status: str = Field(default="success", max_length=20)
     message: str | None = Field(default=None)
-    permissions_count: int = Field(default=0)
-    roles_count: int = Field(default=0)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

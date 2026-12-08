@@ -96,7 +96,7 @@ class ApplicationService:
         return result
 
     def delete_application(self, app_id: str, commit: bool = True) -> None:
-        """Elimina la aplicación y todo lo derivado de ella (permisos, roles,
+        """Elimina la aplicación y todo lo derivado de ella (permisos,
         redirect URIs y asignaciones). Operación destructiva e irreversible."""
         app = self.repo.get_by_id(app_id)
         if not app:
@@ -113,7 +113,7 @@ class ApplicationService:
 
     def enable_service_principal(self, app_id: str, commit: bool = True) -> UserRead:
         """Crea la cuenta de servicio de la aplicación: la identidad con la que pide tokens
-        por `client_credentials`. Nace activa y sin roles; el admin le asigna los roles de
+        por `client_credentials`. Nace activa y sin permisos; el admin le asigna los permisos de
         las aplicaciones a las que podrá llamar."""
         app = self.repo.get_by_id(app_id)
         if not app:

@@ -37,7 +37,7 @@ class UserService:
     def get_user_by_email(self, email: str) -> User | None:
         return self.repo.get_by_email(email)
 
-    #def get_user_permissions(self, user_id: str) -> 
+    #def get_user_permissions(self, user_id: str) ->  
 
     def list_users(self, offset: int = 0, limit: int = 100) -> tuple[list[UserRead], int]:
         users, total = self.repo.list_all(offset, limit)

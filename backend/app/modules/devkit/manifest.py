@@ -85,18 +85,20 @@ def validate_manifest(data: dict) -> str:
         permission_keys.add(key)
 
     roles = data.get("roles") or []
-    if not isinstance(roles, list):
-        raise BadRequestError(detail="`roles` debe ser una lista")
+    if isinstance(roles, list):
+        raise BadRequestError(detail="`roles` ya no se maneja en el manifiesto")
 
+    '''
+    Cambiar para utilizar grupos
     for role in roles:
         if not isinstance(role, dict) or not role.get("name"):
             raise BadRequestError(detail="Cada rol requiere `name`")
         for key in role.get("permissions") or []:
             if key not in permission_keys:
                 raise BadRequestError(detail=f"El rol `{role['name']}` referencia un permiso inexistente: `{key}`")
+    '''
 
     return code
-
 
 class ManifestLoader:
     def __init__(self, session: Session):
@@ -104,6 +106,8 @@ class ManifestLoader:
         self.app_repo = ApplicationRepository(session)
         self.redirect_repo = RedirectURIRepository(session)
         self.perm_repo = PermissionRepository(session)
+        
+        # Cambiar para utilizar grupos
         self.role_repo = RoleRepository(session)
         self.role_perm_repo = RolePermissionRepository(session)
 

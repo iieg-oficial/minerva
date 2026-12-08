@@ -16,5 +16,4 @@ def import_models() -> None:
     from app.modules.groups import models as groups_models  # noqa: F401
     from app.modules.oidc import models as oidc_models  # noqa: F401
     from app.modules.permissions import models as permissions_models  # noqa: F401
-    from app.modules.roles import models as roles_models  # noqa: F401
     from app.modules.users import models as users_models  # noqa: F401

@@ -33,8 +33,8 @@ from app.modules.oidc.router import userinfo_app, wellknown_app
 from app.modules.oidc.service import OIDCService
 from app.modules.permissions.models import Permission, RolePermission
 from app.modules.permissions.router import router as permissions_router
-from app.modules.roles.models import Role
-from app.modules.roles.router import router as roles_router
+#from app.modules.roles.models import Role
+#from app.modules.roles.router import router as roles_router
 from app.modules.users.models import User
 from app.modules.users.router import router as users_router
 

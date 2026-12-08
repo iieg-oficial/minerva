@@ -14,6 +14,7 @@ from app.modules.users.schemas import UserCreate, UserCreated, UserRead, UserSta
 from app.modules.users.service import UserService
 from app.shared.pagination import PaginatedResponse
 from app.modules.permissions.schemas import PermissionRead
+from app.shared.pagination import PaginatedResponse
 
 router = APIRouter(prefix="/users", tags=["Users"], dependencies=[Depends(require_minerva_admin)])
 
@@ -49,13 +50,31 @@ def get_user(
 ):
     return service.get_user(user_id)
 
-'''@router.get("/{user_id}/permissions/", response_model=PermissionRead)
-def get_user_permissions(
+'''@router.get("/{user_id}/permissions/", response_model=PaginatedResponse[PermissionRead])
+def list_user_permissions(
     user_id: str,
+    offset: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=500),
     service: UserService = Depends(get_user_service),
     _current_user: dict = Depends(get_current_panel_user),
 ):
-    return service.'''
+    return service.
+'''
+'''
+@router.get("", response_model=PaginatedResponse[PermissionRead])
+def list_permissions(
+    offset: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=500),
+    application_id: str | None = Query(None),
+    service: PermissionService = Depends(get_permission_service),
+    _current_user: dict = Depends(get_current_panel_user),
+):
+    if application_id:
+        perms = service.list_permissions_by_application(application_id)
+        return PaginatedResponse.create(perms, len(perms))
+    perms, total = service.list_permissions(offset, limit)
+    return PaginatedResponse.create(perms, total)
+'''
 
 
 @router.post("", response_model=UserCreated, status_code=201)
