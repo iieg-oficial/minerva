@@ -20,6 +20,8 @@ export default defineConfig({
         globals: true,
         setupFiles: './src/test/setup.js',
         testTimeout: 15000,
+        // Node 25+ trae un localStorage global propio que, sin --localstorage-file, queda vacío y tapa el de jsdom.
+        execArgv: ['--no-experimental-webstorage'],
         include: ['src/**/*.test.{js,jsx}'],
     },
     server: {
