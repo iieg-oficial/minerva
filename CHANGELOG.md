@@ -17,6 +17,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Badge del README y `MINERVA_VERSION` de `.env.production.example` en 1.4.1.** Se quedaron en 1.2.0 desde ese release y `test_version_alignment.py` fallaba en dos pruebas.
 - **Tests del frontend en Node 26.** Node 25+ expone un `localStorage` global propio que, sin `--localstorage-file`, queda vacío y tapa el de jsdom; el smoke de autenticación fallaba. Vitest corre con `--no-experimental-webstorage`.
 
+### Security
+
+- **`follow-redirects` 1.16.3 y `react-router` 7.18.7 en el frontend.** Seis HIGH de Trivy con arreglo (fuga de información en redirecciones; DoS y ReDoS en `matchPath`). Solo `package-lock.json`, dentro de los rangos de `package.json`.
+
 ## [1.4.1] - 2026-11-17
 
 ### Security
