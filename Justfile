@@ -39,7 +39,7 @@ config: env
 build: env
     {{ compose }} build
 
-# Levanta Minerva en segundo plano.
+# Levanta Minerva en segundo plano. Si pasa de dev a prod, haz just build antes de just up
 up: env
     {{ compose }} up -d
 
