@@ -43,7 +43,7 @@ Mako==1.4.1
 MarkupSafe==3.0.4
 matplotlib-inline==0.2.2
 mypy==2.3.0
-mypy_extensions==1.1.0
+mypy_extensions==1.2.0
 packaging==26.3
 parso==0.8.7
 pathspec==1.1.1
