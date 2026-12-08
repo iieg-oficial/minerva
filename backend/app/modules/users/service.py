@@ -9,6 +9,7 @@ from app.modules.credentials.repository import CredentialTokenRepository
 from app.modules.users.models import LINKABLE_STATUSES, USER_KIND_HUMAN, USER_KIND_SERVICE, User
 from app.modules.users.repository import UserRepository
 from app.modules.users.schemas import UserCreate, UserRead, UserStatusUpdate, UserUpdate
+from app.modules.permissions.schemas import PermissionRead
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,8 @@ class UserService:
 
     def get_user_by_email(self, email: str) -> User | None:
         return self.repo.get_by_email(email)
+
+    #def get_user_permissions(self, user_id: str) -> 
 
     def list_users(self, offset: int = 0, limit: int = 100) -> tuple[list[UserRead], int]:
         users, total = self.repo.list_all(offset, limit)

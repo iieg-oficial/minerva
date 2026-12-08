@@ -18,6 +18,7 @@ import {
     ReloadOutlined,
     DeleteOutlined,
     LinkOutlined,
+    SafetyOutlined,
 } from '@ant-design/icons';
 import * as usersAPI from '@/api/users';
 import * as applicationsAPI from '@/api/applications';
@@ -215,6 +216,13 @@ export default function UsersPage() {
                     <Button
                         type="text"
                         size="small"
+                        icon={<SafetyOutlined />}
+                        title="Administrar permisos"
+                        //onClick={() => handlePermOpen(record)}
+                    />
+                    <Button
+                        type="text"
+                        size="small"
                         icon={<EditOutlined />}
                         aria-label="Editar usuario"
                         onClick={() => handleEdit(record)}
@@ -229,6 +237,7 @@ export default function UsersPage() {
                             onClick={() => setLinkUser(record)}
                         />
                     )}
+                    {/* Me quede aqui */}
                 </Space>
             ),
         },

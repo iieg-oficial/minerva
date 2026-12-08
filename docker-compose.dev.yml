@@ -1,0 +1,15 @@
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+
+    ports: !override
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+    command: npm run dev

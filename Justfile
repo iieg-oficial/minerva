@@ -13,6 +13,10 @@ file := env_var_or_default("MINERVA_COMPOSE", "docker-compose.yml")
 
 compose := "docker compose -f " + file
 
+# Compose combinado para desarrollo: conserva los servicios base y
+# sustituye únicamente la configuración del frontend.
+compose_dev := compose + " -f docker-compose.dev.yml"
+
 # El deploy NO parte del .env de desarrollo: levantaría las imágenes publicadas con
 # APP_DEBUG, login de dev y secretos de ejemplo. Su plantilla es la de producción,
 # que además trae MINERVA_ORG y MINERVA_VERSION.
@@ -40,8 +44,19 @@ up: env
     {{ compose }} up -d
 
 # Levanta Minerva en primer plano y reconstruye si hace falta.
+# Levanta Minerva en desarrollo, con Vite HMR en el frontend.
 dev: env
-    {{ compose }} up --build
+    @test "{{ file }}" = "docker-compose.yml" || { echo "Error: just dev requiere docker-compose.yml, no una configuración de deploy."; exit 1; }
+    {{ compose_dev }} up --build
+
+# Detiene y elimina los contenedores del entorno de desarrollo.
+down-dev: env
+    {{ compose_dev }} down --remove-orphans
+
+# Detiene Minerva en desarrollo y elimina también los volúmenes.
+# Destructivo: elimina los datos persistentes de PostgreSQL y Redis.
+down-dev-v: env
+    {{ compose_dev }} down --volumes --remove-orphans
 
 # Reconstruye sin caché y recrea todos los contenedores. Antes baja las imágenes de
 # terceros (postgres, redis) y las bases de los Dockerfile: sin eso se reconstruye

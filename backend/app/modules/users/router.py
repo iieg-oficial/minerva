@@ -13,6 +13,7 @@ from app.modules.users.invalidation import apply_with_invalidation
 from app.modules.users.schemas import UserCreate, UserCreated, UserRead, UserStatusUpdate, UserUpdate
 from app.modules.users.service import UserService
 from app.shared.pagination import PaginatedResponse
+from app.modules.permissions.schemas import PermissionRead
 
 router = APIRouter(prefix="/users", tags=["Users"], dependencies=[Depends(require_minerva_admin)])
 
@@ -47,6 +48,14 @@ def get_user(
     _current_user: dict = Depends(get_current_panel_user),
 ):
     return service.get_user(user_id)
+
+'''@router.get("/{user_id}/permissions/", response_model=PermissionRead)
+def get_user_permissions(
+    user_id: str,
+    service: UserService = Depends(get_user_service),
+    _current_user: dict = Depends(get_current_panel_user),
+):
+    return service.'''
 
 
 @router.post("", response_model=UserCreated, status_code=201)
