@@ -79,6 +79,7 @@ viaja en qué release— en [«Compatibilidad y versiones»](sdk/README.md#compa
 Este README es la portada; el detalle técnico vive en `docs/` para no duplicarse ni quedar viejo:
 
 - **[Arquitectura](docs/arquitectura.md)** — cómo está construido Minerva, diagramas de flujo OIDC, capas del backend.
+- **[Base de datos](docs/base-de-datos.md)** — diagrama entidad-relación de las tablas y qué guarda cada una.
 - **[Integración](docs/integracion.md)** — guía paso a paso para conectar un sistema consumidor (manifiesto, PKCE, SDK, troubleshooting).
 - **[Despliegue](docs/despliegue.md)** — desarrollo, producción, endurecimiento y mantenimiento (rotación de claves, backups).
 - **[Uso por imagen Docker](docs/uso-imagen-docker.md)** — consumir Minerva desde `ghcr.io` sin clonar el repositorio.

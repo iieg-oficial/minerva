@@ -83,6 +83,8 @@ modules/<nombre>/
 `router → service → repository → models/schemas`. Ver `backend/CLAUDE.md` para las reglas
 completas (no se repiten aquí).
 
+Las tablas y sus relaciones están en [`base-de-datos.md`](base-de-datos.md).
+
 ### Módulos
 
 | Módulo | Responsabilidad |
