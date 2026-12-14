@@ -12,6 +12,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 ### Security
 
 - CVEs HIGH de Trivy en el frontend: `react-router` 7.18.2 → 7.18.x y `follow-redirects` 1.16.0 → 1.16.x.
+- `vite` 8.2.1 → 8.2.6 en el frontend: CVE-2026-140097 (CRITICAL), ejecución remota de código en el dev server expuesto con `--host`. Trivy no lo detecta porque el aviso solo vive en el repo de vite.
 
 ## [1.4.1] - 2026-11-17
 
