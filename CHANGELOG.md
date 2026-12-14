@@ -7,6 +7,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-14
+
+### Security
+
+- CVEs HIGH de Trivy en el frontend: `react-router` 7.18.2 → 7.18.x y `follow-redirects` 1.16.0 → 1.16.x.
+
 ## [1.4.1] - 2026-11-17
 
 ### Security
