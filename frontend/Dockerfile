@@ -5,7 +5,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.30.6-alpine
+FROM nginx:1.30.9-alpine
 # Los parches de Alpine llegan antes que la reconstrucción de la imagen oficial.
 RUN apk upgrade --no-cache
 COPY --from=build /app/dist /usr/share/nginx/html
