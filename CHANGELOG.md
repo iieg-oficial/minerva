@@ -21,6 +21,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 - **`follow-redirects` 1.16.3 y `react-router` 7.18.7 en el frontend.** Seis HIGH de Trivy con arreglo (fuga de información en redirecciones; DoS y ReDoS en `matchPath`). Solo `package-lock.json`, dentro de los rangos de `package.json`.
 
+## [1.4.3] - 2026-12-18
+
+### Security
+
+- Imagen base del frontend `nginx` 1.30.6-alpine → 1.30.9-alpine: CVEs CRITICAL de nginx y HIGH de libxml2, libxslt y OpenSSL (Trivy).
+
 ## [1.4.2] - 2026-12-14
 
 ### Security
